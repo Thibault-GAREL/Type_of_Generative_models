@@ -90,7 +90,7 @@ It needs many steps to converge, and that is why it is slow.
 </p>
 
 <p align="center">
-  <img src="Asset/Comparison%20of%203%20categories%20of%20generative%20models%20-%20GAN%20vs%20VAE%20vs%20Flow-based%20generative%20models%20-%20lilian%20weng%20blog.png" alt="GAN, VAE and flow-based models side by side" width="80%">
+  <img src="Asset/Comparison%20of%203%20categories%20of%20generative%20models%20-%20GAN%20vs%20VAE%20vs%20Flow-based%20generative%20models%20-%20lilian%20weng%20blog.png" alt="GAN, VAE and flow-based models side by side" width="65%">
   <br>
   <sub>GAN, VAE and flow side by side, from Lilian Weng's blog</sub>
 </p>
@@ -120,7 +120,7 @@ with $h$ the context (the prompt for example) and $L$ the sequence length. An im
 - **scale by scale**, like VAR
 
 <p align="center">
-  <img src="Asset/Autoregressive%20Models%20-%20PixelCNN.png" alt="PixelCNN predicts a distribution over the 256 values of a pixel" width="55%">
+  <img src="Asset/Autoregressive%20Models%20-%20PixelCNN.png" alt="PixelCNN predicts a distribution over the 256 values of a pixel" width="50%">
   <br>
   <sub>Pixel by pixel: each new pixel gets a distribution over its 256 values, given the pixels already generated</sub>
 </p>
@@ -140,13 +140,13 @@ with $h$ the context (the prompt for example) and $L$ the sequence length. An im
 ### 2. Normalizing flows
 
 <p align="center">
-  <img src="Asset/Normalizing%20Flow%20schema%20-%20Fonction%20distribution%20to%20real%20image.png" alt="A normalizing flow turns Gaussian noise into an image through invertible transformations" width="95%">
+  <img src="Asset/Normalizing%20Flow%20schema%20-%20Fonction%20distribution%20to%20real%20image.png" alt="A normalizing flow turns Gaussian noise into an image through invertible transformations" width="85%">
 </p>
 
 A normalizing flow turns Gaussian noise into data through a chain of invertible transformations, which gives the exact likelihood, but this invertibility constraint limits the model's expressivity.
 
 <p align="center">
-  <img src="Asset/Normalizing%20flow%20model%20-%20simple%20distribution%20to%20complexe%20one%20-%20lilian%20weng%20blog.png" alt="A chain of invertible functions turns a simple density into a complex one" width="80%">
+  <img src="Asset/Normalizing%20flow%20model%20-%20simple%20distribution%20to%20complexe%20one%20-%20lilian%20weng%20blog.png" alt="A chain of invertible functions turns a simple density into a complex one" width="90%">
   <br>
   <sub>The same chain written with densities, from Lilian Weng's blog</sub>
 </p>
@@ -154,7 +154,7 @@ A normalizing flow turns Gaussian noise into data through a chain of invertible 
 ### 3. Variational autoencoders (VAE)
 
 <p align="center">
-  <img src="Asset/VAE%20-%20By%20Roger%20Yong%20Medium.webp" alt="VAE encoder, latent z sampled with the reparameterization trick, and decoder" width="75%">
+  <img src="Asset/VAE%20-%20By%20Roger%20Yong%20Medium.webp" alt="VAE encoder, latent z sampled with the reparameterization trick, and decoder" width="65%">
   <br>
   <sub>From Roger Yong on Medium</sub>
 </p>
@@ -164,7 +164,7 @@ A VAE encodes data into a compressed Gaussian latent space, then learns to rebui
 ### 4. Energy-based models
 
 <p align="center">
-  <img src="Asset/EBM.jpg" alt="An energy landscape where the data sits in the low energy valleys" width="70%">
+  <img src="Asset/EBM.jpg" alt="An energy landscape where the data sits in the low energy valleys" width="60%">
 </p>
 
 An energy-based model gives an energy to every data point, low for likely data, but its normalization constant cannot be computed, so training and sampling go through a slow and costly MCMC.
@@ -172,19 +172,19 @@ An energy-based model gives an energy to every data point, low for likely data, 
 ### 5. GANs
 
 <p align="center">
-  <img src="Asset/GAN.png" alt="A generator turns noise into fake data, a discriminator tells real from fake" width="80%">
+  <img src="Asset/GAN.png" alt="A generator turns noise into fake data, a discriminator tells real from fake" width="85%">
 </p>
 
 A GAN pits a generator, which turns noise into data, against a discriminator, which tries to tell real from fake. It produces sharp images in a single pass, but its training is unstable and prone to mode collapse.
 
 <p align="center">
-  <img src="Asset/Train%20a%20GAN%20-%20%20Ermon%20and%20Song.png" alt="The generator distribution moves onto the data distribution while the discriminator flattens" width="90%">
+  <img src="Asset/Train%20a%20GAN%20-%20%20Ermon%20and%20Song.png" alt="The generator distribution moves onto the data distribution while the discriminator flattens" width="80%">
   <br>
   <sub>Training pulls the generator (green) onto the data (red dotted) until the discriminator (blue) can no longer tell them apart, from Ermon and Song</sub>
 </p>
 
 <p align="center">
-  <img src="Asset/GAN%20-%20Adam%20optimizer%20-%20Mirantha%20Jayathilaka.png" alt="GAN losses oscillating during training" width="80%">
+  <img src="Asset/GAN%20-%20Adam%20optimizer%20-%20Mirantha%20Jayathilaka.png" alt="GAN losses oscillating during training" width="70%">
   <br>
   <sub>Unstable training: the losses keep oscillating instead of settling, from Mirantha Jayathilaka</sub>
 </p>
@@ -200,7 +200,7 @@ A GAN pits a generator, which turns noise into data, against a discriminator, wh
 Diffusion and flow matching models gradually turn Gaussian noise into data. Diffusion reverses a step by step noising, which amounts to learning the score, and flow matching learns a velocity field that carries the noise straight to the data.
 
 <p align="center">
-  <img src="Asset/Diffusion%20vs%20Flow%20Matching%20vs%20Rectified%20Flow%20Matching.jpg" alt="Diffusion follows a noisy path, flow matching a smooth one, rectified flow a straight one" width="70%">
+  <img src="Asset/Diffusion%20vs%20Flow%20Matching%20vs%20Rectified%20Flow%20Matching.jpg" alt="Diffusion follows a noisy path, flow matching a smooth one, rectified flow a straight one" width="55%">
   <br>
   <sub>Diffusion follows a noisy path, flow matching a smooth one, and rectified flow a straight line</sub>
 </p>
@@ -208,7 +208,7 @@ Diffusion and flow matching models gradually turn Gaussian noise into data. Diff
 #### Denoising diffusion models
 
 <p align="center">
-  <img src="Asset/Diffusion%20models.jpg" alt="Forward diffusion turns an image into noise, reverse diffusion turns noise back into an image" width="80%">
+  <img src="Asset/Diffusion%20models.jpg" alt="Forward diffusion turns an image into noise, reverse diffusion turns noise back into an image" width="65%">
   <br>
   <sub>Forward diffusion adds noise step by step, reverse diffusion learns to remove it</sub>
 </p>
@@ -218,7 +218,7 @@ $$X_t = \alpha_t X_0 + \sigma_t X_1$$
 $X_0$ is a real data point, $X_1 \sim \mathcal{N}(0, I)$ is pure noise, and $X_t$ is the mix of both at time $t$. $\alpha_t$ is the share of data (from 1 to 0) and $\sigma_t$ the share of noise (from 0 to 1). The linear schedule is $\alpha_t = 1 - t$ and $\sigma_t = t$.
 
 <p align="center">
-  <img src="Asset/Diffusion%20models%20-%20The%20marginal%20distributions%20p_t.png" alt="The marginal distributions p_t, from a data distribution with three modes to a single Gaussian" width="80%">
+  <img src="Asset/Diffusion%20models%20-%20The%20marginal%20distributions%20p_t.png" alt="The marginal distributions p_t, from a data distribution with three modes to a single Gaussian" width="75%">
   <br>
   <sub>The marginal distributions p<sub>t</sub>: from the data (t = 0) to a standard Gaussian (t = 1), from the course</sub>
 </p>
@@ -226,7 +226,7 @@ $X_0$ is a real data point, $X_1 \sim \mathcal{N}(0, I)$ is pure noise, and $X_t
 #### From interpolation to flow matching
 
 <p align="center">
-  <img src="Asset/Diffusion%20-%20Interpolation%20paths%20and%20ODE%20trajectories.png" alt="Interpolation paths that cross on the left, ODE trajectories that never cross on the right" width="80%">
+  <img src="Asset/Diffusion%20-%20Interpolation%20paths%20and%20ODE%20trajectories.png" alt="Interpolation paths that cross on the left, ODE trajectories that never cross on the right" width="90%">
   <br>
   <sub>Left: each data point is mixed with its own noise, and the paths cross. Right: the ODE follows the average velocity, so the paths never cross, with the same p<sub>t</sub> at every time t, from the course</sub>
 </p>
@@ -245,7 +245,7 @@ $$\mathcal{L} = \mathbb{E} \left\lVert f_\theta(X_t, t) - \text{target} \right\r
 All four hold the same information: knowing one gives the other three.
 
 <p align="center">
-  <img src="Asset/Diffusion%20-%20Learn%20with%20clean%20or%20noise%2C%20velocity%2C%20score.png" alt="Size of the target against the noise level: flat for clean, noise and velocity, exploding near zero for the score" width="80%">
+  <img src="Asset/Diffusion%20-%20Learn%20with%20clean%20or%20noise%2C%20velocity%2C%20score.png" alt="Size of the target against the noise level: flat for clean, noise and velocity, exploding near zero for the score" width="60%">
   <br>
   <sub>Size of each target: clean, noise and velocity stay stable, while the score explodes when there is almost no noise (t close to 0), from the course</sub>
 </p>
@@ -257,13 +257,13 @@ All four hold the same information: knowing one gives the other three.
 Call the model twice, with and without the condition $y$ (the prompt for example), then push the prediction towards the condition with a weight $w$:
 
 <p align="center">
-  <img src="Asset/Classifier-free%20guidance%20-%20Formula%20and%20values%20of%20w.png" alt="The guided prediction starts from the unconditional one and moves towards the conditional one with a weight w" width="80%">
+  <img src="Asset/Classifier-free%20guidance%20-%20Formula%20and%20values%20of%20w.png" alt="The guided prediction starts from the unconditional one and moves towards the conditional one with a weight w" width="75%">
   <br>
   <sub>w = 0 ignores the condition, w = 1 follows it, and w &gt; 1 goes further, from the course</sub>
 </p>
 
 <p align="center">
-  <img src="Asset/Classifier-free%20guidance%20-%20Effect%20of%20w.gif" alt="As w grows, the mode that fits the condition gets higher and narrower, and the other one disappears" width="80%">
+  <img src="Asset/Classifier-free%20guidance%20-%20Effect%20of%20w.gif" alt="As w grows, the mode that fits the condition gets higher and narrower, and the other one disappears" width="70%">
   <br>
   <sub>As w grows, the mode that fits the condition y gets higher and narrower, and the other one disappears</sub>
 </p>
@@ -289,7 +289,7 @@ Call the model twice, with and without the condition $y$ (the prompt for example
 </p>
 
 <p align="center">
-  <img src="Asset/Distillation%20-%20Progressive%20distillation.png" alt="Two teacher steps replaced by one student step" width="60%">
+  <img src="Asset/Distillation%20-%20Progressive%20distillation.png" alt="Two teacher steps replaced by one student step" width="65%">
   <br>
   <sub>Progressive distillation: one student step replaces two teacher steps, from the course</sub>
 </p>
@@ -307,7 +307,7 @@ Call the model twice, with and without the condition $y$ (the prompt for example
 **Rectified flows and reflow**:
 
 <p align="center">
-  <img src="Asset/Understanding%20InstaFlow-Rectified%20Flow.jpeg" alt="Trajectories get straighter after each reflow step, and the transport cost goes down" width="70%">
+  <img src="Asset/Understanding%20InstaFlow-Rectified%20Flow.jpeg" alt="Trajectories get straighter after each reflow step, and the transport cost goes down" width="90%">
   <br>
   <sub>Reflow: retraining the flow on its own pairs straightens the paths and lowers the transport cost, from <a href="https://arxiv.org/abs/2209.03003">Liu et al. (2022)</a></sub>
 </p>
@@ -377,6 +377,7 @@ Langevin dynamics samples from a density known only up to a constant: start from
 
 These notes are based on:
 - the *Introduction to Generative Models* course, lecture slides by Alain Durmus, with Yazid Janati for diffusion (course)
+- [Variational Autoencoder (VAE)](https://medium.com/geekculture/variational-autoencoder-vae-9b8ce5475f68), very clear and visual explanations (article)
 
 
 Notes written by me 😎, Thibault GAREL - [Github](https://github.com/Thibault-GAREL)
