@@ -29,7 +29,7 @@ A generative model only sees examples of an unknown distribution, and must learn
 | [**VAE**](#3-variational-autoencoders-vae) | Encodes data into a compressed Gaussian latent space, then learns to rebuild it with a decoder, by maximizing a lower bound of the likelihood. | The VAEs of Stable Diffusion and FLUX, which compress the image into the latent space where diffusion runs |
 | [**Energy-based**](#4-energy-based-models) | Gives an energy to every data point, low for likely data. The normalization constant cannot be computed, so training and sampling go through MCMC (explained just after). | RBM, IGEBM |
 | [**GAN**](#5-gans) | Pits a generator, which turns noise into data, against a discriminator, which tries to tell real from fake. | StyleGAN by NVIDIA, behind the faces of [This Person Does Not Exist](https://thispersondoesnotexist.com) website (really stunning) |
-| [**Diffusion and flow matching**](#6-diffusion-and-flow-matching) | Gradually turn Gaussian noise into data. Diffusion reverses a step by step noising, which amounts to [learning the score](#8-score-matching), and flow matching learns a velocity field that carries the noise straight to the data. | Stable Diffusion, FLUX |
+| [**Diffusion and flow matching**](#6-diffusion-and-flow-matching) | Gradually turn Gaussian noise into data. Diffusion reverses a step by step noising, which amounts to [learning the score](#parameterizations-and-losses), and flow matching learns a velocity field that carries the noise straight to the data. | Stable Diffusion, FLUX |
 
 <details>
 <summary> What MCMC means, and why it is slow</summary>
@@ -244,6 +244,8 @@ $$\mathcal{L} = \mathbb{E} \left\lVert f_\theta(X_t, t) - \text{target} \right\r
 
 All four hold the same information: knowing one gives the other three.
 
+**Score matching** learns the score, the gradient of the log density. The normalization constant disappears in the derivative, which is also how it trains energy-based models.
+
 <p align="center">
   <img src="Asset/Diffusion%20-%20Learn%20with%20clean%20or%20noise%2C%20velocity%2C%20score.png" alt="Size of the target against the noise level: flat for clean, noise and velocity, exploding near zero for the score" width="60%">
   <br>
@@ -346,11 +348,7 @@ Training a generative model always means choosing a distance between the model a
   <sub>Distances between the data P and the model Q<sub>θ</sub>: far apart, JS and TV go flat while Wasserstein still shows the way</sub>
 </p>
 
-### 8. Score matching
-
-Score matching learns the score, the gradient of the log density, instead of the density itself. The normalization constant disappears in the derivative, which is how it trains energy-based models and drives diffusion.
-
-### 9. Langevin dynamics
+### 8. Langevin dynamics
 
 <p align="center">
   <img src="Asset/langevin-example.png" alt="Langevin samples on a mixture of two Gaussians with a step size too large and too small" width="95%">
