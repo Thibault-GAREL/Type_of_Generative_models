@@ -1,4 +1,4 @@
-# 🎲 Types of Generative Models
+# Types of Generative Models
 
 ![Type](https://img.shields.io/badge/type-learning%20notes-8B5CF6.svg)
 ![Topic](https://img.shields.io/badge/topic-generative%20models-blue.svg)
@@ -189,6 +189,12 @@ A GAN pits a generator, which turns noise into data, against a discriminator, wh
   <sub>Unstable training: the losses keep oscillating instead of settling, from Mirantha Jayathilaka</sub>
 </p>
 
+<p align="center">
+  <img src="Asset/GAN%20-%20Mode%20Collapse%20-%20Arjovsky%20et%20al.%20%282017%29.png" alt="Generated samples where the same image comes back several times" width="90%">
+  <br>
+  <sub>Mode collapse: the same image comes back again and again (boxed), from Arjovsky et al. (2017)</sub>
+</p>
+
 ### 6. Diffusion and flow matching
 
 Diffusion and flow matching models gradually turn Gaussian noise into data. Diffusion reverses a step by step noising, which amounts to learning the score, and flow matching learns a velocity field that carries the noise straight to the data.
@@ -197,12 +203,6 @@ Diffusion and flow matching models gradually turn Gaussian noise into data. Diff
   <img src="Asset/Diffusion%20vs%20Flow%20Matching%20vs%20Rectified%20Flow%20Matching.jpg" alt="Diffusion follows a noisy path, flow matching a smooth one, rectified flow a straight one" width="70%">
   <br>
   <sub>Diffusion follows a noisy path, flow matching a smooth one, and rectified flow a straight line</sub>
-</p>
-
-<p align="center">
-  <img src="Asset/Understanding%20InstaFlow-Rectified%20Flow.jpeg" alt="Trajectories get straighter after each reflow step, and the transport cost goes down" width="70%">
-  <br>
-  <sub>Reflow: retraining the flow on its own pairs straightens the paths and lowers the transport cost, from <a href="https://arxiv.org/abs/2209.03003">Liu et al. (2022)</a></sub>
 </p>
 
 #### Denoising diffusion models
@@ -220,7 +220,7 @@ $X_0$ is a real data point, $X_1 \sim \mathcal{N}(0, I)$ is pure noise, and $X_t
 <p align="center">
   <img src="Asset/Diffusion%20models%20-%20The%20marginal%20distributions%20p_t.png" alt="The marginal distributions p_t, from a data distribution with three modes to a single Gaussian" width="80%">
   <br>
-  <sub>The marginal distributions p<sub>t</sub>: from the data (t = 0) to a standard Gaussian (t = 1)</sub>
+  <sub>The marginal distributions p<sub>t</sub>: from the data (t = 0) to a standard Gaussian (t = 1), from the course</sub>
 </p>
 
 #### From interpolation to flow matching
@@ -228,7 +228,7 @@ $X_0$ is a real data point, $X_1 \sim \mathcal{N}(0, I)$ is pure noise, and $X_t
 <p align="center">
   <img src="Asset/Diffusion%20-%20Interpolation%20paths%20and%20ODE%20trajectories.png" alt="Interpolation paths that cross on the left, ODE trajectories that never cross on the right" width="80%">
   <br>
-  <sub>Left: each data point is mixed with its own noise, and the paths cross. Right: the ODE follows the average velocity, so the paths never cross, with the same p<sub>t</sub> at every time t</sub>
+  <sub>Left: each data point is mixed with its own noise, and the paths cross. Right: the ODE follows the average velocity, so the paths never cross, with the same p<sub>t</sub> at every time t, from the course</sub>
 </p>
 
 #### Parameterizations and losses
@@ -247,41 +247,69 @@ All four hold the same information: knowing one gives the other three.
 <p align="center">
   <img src="Asset/Diffusion%20-%20Learn%20with%20clean%20or%20noise%2C%20velocity%2C%20score.png" alt="Size of the target against the noise level: flat for clean, noise and velocity, exploding near zero for the score" width="80%">
   <br>
-  <sub>Size of each target: clean, noise and velocity stay stable, while the score explodes when there is almost no noise (t close to 0)</sub>
+  <sub>Size of each target: clean, noise and velocity stay stable, while the score explodes when there is almost no noise (t close to 0), from the course</sub>
 </p>
 
 **Today**, most image models predict the velocity (Stable Diffusion 3, FLUX), while the earlier ones predicted the noise (DDPM, Stable Diffusion 1.5).
 
-**Classifier-free guidance**:
+#### Classifier-free guidance
+
+Call the model twice, with and without the condition $y$ (the prompt for example), then push the prediction towards the condition with a weight $w$:
 
 <p align="center">
-  <img src="Asset/Condtional parameters.png" alt="Size of the target against the noise level: flat for clean, noise and velocity, exploding near zero for the score" width="80%">
+  <img src="Asset/Classifier-free%20guidance%20-%20Formula%20and%20values%20of%20w.png" alt="The guided prediction starts from the unconditional one and moves towards the conditional one with a weight w" width="80%">
   <br>
-  <sub>Size of each target: clean, noise and velocity stay stable, while the score explodes when there is almost no noise (t close to 0)</sub>
+  <sub>w = 0 ignores the condition, w = 1 follows it, and w &gt; 1 goes further, from the course</sub>
 </p>
 
-![alt text](image.png)
-A replacé et nommé !
+<p align="center">
+  <img src="Asset/Classifier-free%20guidance%20-%20Effect%20of%20w.gif" alt="As w grows, the mode that fits the condition gets higher and narrower, and the other one disappears" width="80%">
+  <br>
+  <sub>As w grows, the mode that fits the condition y gets higher and narrower, and the other one disappears</sub>
+</p>
 
-![alt text](image-1.png)
+<p align="center">
+  <img src="Asset/Classifier-free%20guidance%20-%20Teapot%20from%20w%3D1%20to%20w%3D12.png" alt="The same teapot prompt with w = 1, 2, 4 and 12" width="90%">
+  <br>
+  <sub>A higher w follows the prompt better, but too high (w = 12) the colors saturate, from the course</sub>
+</p>
 
-J'aimerais que tu fasse une annimation de la photo que je t'ai mis en disctution pour montrer que quand W augmente, le bord des gaussiens deviennent plus courbe et donc on peut arrivé à certaine distribution p0(x0 | y)
+<p align="center">
+  <img src="Asset/Classifier-free%20guidance%20-%20Fox%20from%20w%3D1%20to%20w%3D12.png" alt="The same fox prompt with w = 1, 2, 4 and 12" width="90%">
+  <br>
+  <sub>Same effect here: at w = 12 the details are gone, from the course</sub>
+</p>
 
-Distilling diffusion models:
-![alt text](image-2.png)
-![alt text](image-3.png)
+#### Distilling diffusion models
 
-Consistency models:
-![alt text](image-4.png)
+<p align="center">
+  <img src="Asset/Distillation%20-%20One%20step%20student.png" alt="The student jumps from noise to data in one step, while the teacher follows the whole path" width="50%">
+  <br>
+  <sub>A student learns to do in one step what the teacher does in many, from the course</sub>
+</p>
 
-**Distribution matching distillation**:
+<p align="center">
+  <img src="Asset/Distillation%20-%20Progressive%20distillation.png" alt="Two teacher steps replaced by one student step" width="60%">
+  <br>
+  <sub>Progressive distillation: one student step replaces two teacher steps, from the course</sub>
+</p>
+
+**Consistency models**:
+
+<p align="center">
+  <img src="Asset/Consistency%20models%20-%20Every%20point%20maps%20to%20the%20same%20endpoint.png" alt="Several points of one ODE trajectory are all sent to the same endpoint" width="80%">
+  <br>
+  <sub>Every point of a trajectory is sent straight to the same endpoint, from the course</sub>
+</p>
+
+**Distribution matching distillation**: the student is trained to match the teacher's distribution rather than its paths ([Yin et al., 2023](https://arxiv.org/abs/2311.18828)).
 
 **Rectified flows and reflow**:
 
 <p align="center">
-  <img src="Asset/GAN%20-%20Mode%20Collapse%20-%20Arjovsky%20et%20al.%20%282017%29.png" alt="Generated samples where the same image comes back several times" width="90%">
+  <img src="Asset/Understanding%20InstaFlow-Rectified%20Flow.jpeg" alt="Trajectories get straighter after each reflow step, and the transport cost goes down" width="70%">
   <br>
-  <sub>Mode collapse: the same image comes back again and again (boxed), from Arjovsky et al. (2017)</sub>
+  <sub>Reflow: retraining the flow on its own pairs straightens the paths and lowers the transport cost, from <a href="https://arxiv.org/abs/2209.03003">Liu et al. (2022)</a></sub>
 </p>
 
 #### Diffusion for text
@@ -294,7 +322,11 @@ Images are continuous, so the noise is Gaussian. Text is a sequence of tokens $X
 | **Uniform diffusion** | Random tokens from the vocabulary | Yes, each predicted separately | No mask here: any token can change again at each step |
 | **Mask diffusion** | `[MASK]` tokens | Yes, each predicted separately | The masks with the best confidence score, or chosen by a learned policy |
 
-![alt text](image-5.png)
+<p align="center">
+  <img src="Asset/Diffusion%20for%20text%20-%20Autoregressive%20vs%20uniform%20vs%20masked.png" alt="Autoregressive, uniform and masked diffusion filling the same sentence" width="80%">
+  <br>
+  <sub>Autoregressive adds one token per pass, uniform diffusion corrects any token, and mask diffusion fills the [M] in any order, from the course</sub>
+</p>
 
 **Speculative decoding** speeds up autoregressive models: a small model drafts 5 or 6 tokens, and the big one checks them in parallel.
 
