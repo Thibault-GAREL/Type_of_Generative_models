@@ -161,6 +161,8 @@ A normalizing flow turns Gaussian noise into data through a chain of invertible 
 
 A VAE encodes data into a compressed Gaussian latent space, then learns to rebuild it with a decoder by maximizing a lower bound of the likelihood, but it often produces slightly blurry images.
 
+(In a VAE, the encoder predicts a mean and a standard deviation for each input. We sample epsilon from a standard Gaussian and compute z = mu + sigma * epsilon, so the randomness is isolated in epsilon and gradients can flow through mu and sigma.)
+
 ### 4. Energy-based models
 
 <p align="center">
